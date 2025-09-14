@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StellarPulse | Next Event</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Orbitron:wght@400;700&display=swap');
+
+        :root {
+            --bg-color: #0d0f1c;
+            --primary-color: #a76ff0;
+            --secondary-color: #3b82f6;
+            --text-light: #e2e8f0;
+            --text-medium: #94a3b8;
+            --text-dark: #475569;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+        .cool{
+            background-color: rgba(0, 0, 0, 0.20);
+        }
+        .cta-button {
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(167, 111, 240, 0.5);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 5px 20px rgba(167, 111, 240, 0.8);
+        }
+
+        .lineup-grid {
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        }
+
+        .card {
+            background-color: rgba(34, 80, 109, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(168, 179, 181, 1.2);
+        }
+
+        .parallax-background {
+            background-image: 
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        .title-clip {
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            background-image: linear-gradient(90deg, #111827 50%, var(--purple-400) 50%);
+            background-size: 200% 100%;
+            background-position: 100%;
+            transition: background-position 0.6s ease-out;
+        }
+
+        .title-clip.scrolled {
+            background-position: 0%;
+        }
+
+        .navbar-scrolled {
+            background-color: rgba(13, 15, 28, 0.9);
+            backdrop-filter: blur(10px);
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1) translate(-50%, -50%);
+                opacity: 0.2;
+            }
+            50% {
+                transform: scale(1.1) translate(-50%, -50%);
+                opacity: 0.4;
+            }
+        }
+        
+        .pulsing-wave-svg {
+            animation: pulse-svg 3s infinite ease-in-out;
+        }
+
+        @keyframes pulse-svg {
+            0%, 100% { transform: scale(1); opacity: 0.7; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
+
+        /* Mobile styles */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 3rem;
+            }
+            .hero-section {
+                padding-top: 5rem;
+            }
+            .lineup-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-200">
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed top-0 left-0 w-full z-50 p-4 transition-colors duration-300">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="#" class="text-xl font-bold font-['Orbitron'] text-purple-400">
+                <img src="img/Logo.png" alt="">
+            </a>
+            <div class="md:hidden">
+                <button id="mobile-menu-btn" class="text-purple-400 focus:outline-none">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                    </svg>
+                </button>
+            </div>
+            <div id="mobile-menu" class="hidden md:flex flex-col md:flex-row md:space-x-8 mt-4 md:mt-0">
+                <a href="#event" class="block py-2 text-slate-200 hover:text-purple-400 transition-colors">Event Details</a>
+                <a href="#about" class="block py-2 text-slate-200 hover:text-purple-400 transition-colors">About Us</a>
+                <a href="#contact" class="block py-2 text-slate-200 hover:text-purple-400 transition-colors">Contact</a>
+                <a href="#impressum" class="block py-2 text-slate-200 hover:text-purple-400 transition-colors">Impressum</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="hero-section min-h-screen flex items-center justify-center text-center px-4 md:px-8 bg-black relative">
+
+        <div class="absolute inset-0 z-0 overflow-hidden">
+             <img style="width: 1920px; opacity: 5px;  " src="img/Artwork V1.jpg" alt="">
+            <!-- Pulsing Circle -->
+            <div class="w-96 h-96 absolute rounded-full bg-blue-500 opacity-10 blur-3xl" style="top: 50%; left: 50%; transform: translate(-50%, -50%); animation: pulse 6s infinite ease-in-out;"></div>
+        </div>
+        
+        <div class="relative z-10 max-w-4xl mx-auto cool">
+            <h1 id="main-title" class="hero-title text-3xl md:text-4xl font-bold font-['Orbitron'] tracking-wide leading-tight mb-4 drop-shadow-2xl">WELCOME TO STELLAR PULSE</h1>
+            <h2 class="text-2xl md:text-3xl font-light mb-8 text-slate-300">Switzerland's Progressive Psy-Trance & Hard-Techno Collective</h2>
+            <p style="background-color: rgba(0, 0, 0, 0.20);" class="text-lg md:text-xl font-medium mb-12">NEXT EVENT: <span class="text-purple-400">COSMIC VOYAGE</span></p>
+            <a href="#" class="cta-button inline-block px-12 py-4 text-lg font-bold rounded-full bg-purple-500 hover:bg-purple-600 shadow-2xl">
+                GET YOUR TICKETS
+            </a>
+        </div>
+    </header>
+
+    <!-- Event Section -->
+    <section id="event" class="py-20 bg-slate-900">
+       
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl md:text-5xl font-bold font-['Orbitron'] text-center mb-12 text-blue-400">EVENT DETAILS</h2>
+            
+            <div class="grid md:grid-cols-2 gap-8 text-center">
+                <div class="p-8 rounded-xl shadow-lg border border-slate-700 bg-slate-900 bg-opacity-70 backdrop-blur-sm">
+                    <h3 class="text-3xl font-bold mb-4 text-purple-400">LINEUP</h3>
+                    <ul class="space-y-2 text-lg">
+                        <li class="p-2 border-b border-slate-800">NOVA (Progressive Trance)</li>
+                        <li class="p-2 border-b border-slate-800">ZENO (Hi-Tech)</li>
+                        <li class="p-2 border-b border-slate-800">CYGNUS (Hard-Techno)</li>
+                        <li class="p-2">Special Guest: ORION</li>
+                    </ul>
+                </div>
+                <div class="p-8 rounded-xl shadow-lg border border-slate-700 bg-slate-900 bg-opacity-70 backdrop-blur-sm">
+                    <h3 class="text-3xl font-bold mb-4 text-purple-400">VENUE & DATE</h3>
+                    <p class="text-xl font-medium mb-2">The Orbit, Zurich</p>
+                    <p class="text-lg mb-4">Saturday, November 23rd, 2024</p>
+                    <p class="text-lg">Doors open at 10 PM</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 parallax-background bg-slate-900 bg-opacity-50">
+        <div class="container mx-auto px-4 text-center max-w-3xl">
+            <h2 class="text-4xl md:text-5xl font-bold font-['Orbitron'] text-center mb-8 text-purple-400">ABOUT STELLAR PULSE</h2>
+            <p class="text-lg md:text-xl leading-relaxed mb-6">StellarPulse is a collective of visionary artists and event creators dedicated to curating immersive sonic journeys. We fuse the hypnotic rhythms of psy-trance with the raw energy of hard-techno, creating events that are more than just parties—they are cosmic expeditions. We believe in building a vibrant community, one beat at a time.</p>
+            <p class="text-lg md:text-xl leading-relaxed">Our mission is to bring the finest electronic music experiences to Switzerland, pushing boundaries and exploring the farthest reaches of sound. Join us as we make the universe hear our pulse.</p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-slate-950">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-4xl md:text-5xl font-bold font-['Orbitron'] text-center mb-8 text-blue-400">CONTACT & FOLLOW US</h2>
+            <p class="text-lg mb-6">For general inquiries, please email us at <a href="mailto:info@stellarpulse.ch" class="text-purple-400 hover:text-purple-500 transition-colors">info@stellarpulse.ch</a>.</p>
+            <div class="flex justify-center space-x-6">
+                <a href="#" class="text-4xl text-purple-400 hover:text-purple-500 transition-colors" aria-label="Instagram">
+                    <svg class="w-10 h-10" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07c3.252.148 4.771 1.691 4.919 4.919.058 1.265.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.148 3.228-1.667 4.747-4.919 4.919-.058 1.265-.07 1.646-.07 4.85s.012 3.584.07 4.85c.148 3.228 1.667 4.747 4.919 4.919.058 1.265.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.148 3.228-1.667 4.747-4.919 4.919-.058 1.265-.07 1.646-.07 4.85s.012 3.584.07 4.85c.148 3.228 1.667 4.747 4.919 4.919.058 1.265.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.148 3.228-1.667 4.747-4.919 4.919z"/></svg>
+                </a>
+                <a href="#" class="text-4xl text-blue-400 hover:text-blue-500 transition-colors" aria-label="Facebook">
+                    <svg class="w-10 h-10" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-3 7h-2.5v-1c0-.594.405-.628.618-.628h1.882v-3h-3.328c-3.123 0-4.045 1.706-4.045 4.018v2.982h-2v3h2v9h3v-9h3l.5-3z"/></svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impressum/Footer -->
+    <footer id="impressum" class="py-8 bg-slate-900 text-center text-slate-500 text-sm">
+        <div class="container mx-auto px-4">
+            <p>&copy; 2024 StellarPulse. All Rights Reserved.</p>
+            <p>
+                Impressum: [Your Company Name], [Your Street Address], [Your City, Postal Code], [Your Country].
+                Contact: [Your Email Address].
+                This site is for informational purposes only.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const navbar = document.getElementById('navbar');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('navbar-scrolled');
+                } else {
+                    navbar.classList.remove('navbar-scrolled');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
